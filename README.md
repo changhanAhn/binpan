@@ -2,27 +2,29 @@
 
 전기·자동화설비·설비보전을 준비하는 수험생과 WorldSkills 실습생을 위한 가상 실습실입니다. 기구를 배치하고 직접 결선한 뒤 장비가 어떻게 움직이는지 확인하세요.
 
-**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.1)
+**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.2)
 
 ## 처음 시작할 때
 
-1. PC의 Chrome 또는 Edge에서 종목과 등급을 고릅니다.
-2. **따라 하기**를 누릅니다. 초록 테두리가 가리키는 곳을 조작하면 다음 설명이 나옵니다. **음성 켜기**로 설명을 들을 수 있습니다. 한국어 음성이 없으면 화면 안내를 읽고 따라가세요.
+1. 종목을 고릅니다. 자동화설비와 설비보전은 등급과 공개문제 번호를 선택하세요. **문제지 PDF**로 큐넷 원문을 내려받을 수 있습니다. 정밀 결선은 PC의 Chrome이나 Edge에서 연습하세요.
+2. 자동화설비는 **실습 시작**을, 설비보전은 **문제 풀기**를 누릅니다. 설비보전 회로를 먼저 작동해 보려면 **시범 회로**를 고르세요. **따라 하기**를 누릅니다. 초록 테두리가 가리키는 곳을 조작하면 다음 설명이 나옵니다. **음성 켜기**로 설명을 들을 수 있습니다. 한국어 음성이 없으면 화면 안내를 읽고 따라가세요.
 3. 마우스로 장비를 돌리고 휠로 확대합니다. 3D 화면에서 W·S는 확대·축소, A·D는 왼쪽·오른쪽, Q·E는 아래·위 이동입니다.
 4. 왼쪽 위 나무판 로고를 누르면 첫 화면으로 돌아갑니다.
 
 |실습|처음 해 볼 일|
 |---|---|
 |[전기기능사](https://changhanahn.github.io/binpan/Elec.html)|공개문제 1~18번 중 하나를 골라 단자 번호를 적고 배관·배선을 마친 뒤 동작을 확인합니다.|
-|자동화설비 [기능사](https://changhanahn.github.io/binpan/Station.html#basic) · [산업기사](https://changhanahn.github.io/binpan/Station.html)|공급부와 실린더를 확인하고 단속 운전으로 원판 한 개를 보냅니다. [배치·결선](https://changhanahn.github.io/binpan/Station.html#case2)에서는 기구부터 놓아 봅니다.|
-|설비보전 [기능사](https://changhanahn.github.io/binpan/Maintenance.html#F1-1) · [산업기사](https://changhanahn.github.io/binpan/Maintenance.html#I1-1) · [기사](https://changhanahn.github.io/binpan/Maintenance.html#E1-2)|공기압·유압 회로의 연결을 확인하고 실린더가 도면 순서대로 움직이는지 봅니다.|
+|자동화설비 [기능사](https://changhanahn.github.io/binpan/Station.html#choose-F) · [산업기사](https://changhanahn.github.io/binpan/Station.html#choose-I)|공급부와 실린더를 확인하고 단속 운전으로 원판 한 개를 보냅니다. [배치·결선](https://changhanahn.github.io/binpan/Station.html#case2)에서는 기구부터 놓아 봅니다.|
+|설비보전 [기능사](https://changhanahn.github.io/binpan/Maintenance.html#choose-F) · [산업기사](https://changhanahn.github.io/binpan/Maintenance.html#choose-I) · [기사](https://changhanahn.github.io/binpan/Maintenance.html#choose-E)|공기압·유압 회로의 연결을 확인하고 실린더가 도면 순서대로 움직이는지 봅니다.|
 |[WorldSkills 국제경진대회](https://changhanahn.github.io/binpan/WorldSkill.html)|리옹 2024를 참고한 3MS 학습 장비에서 조립, 결선, 입출력 점검과 주문 선별을 연습합니다.|
+
+실습 중 자동화설비는 **공개 번호 → 공개문제 목록·문제지 PDF**, 설비보전은 **공개문제**로 조건을 다시 엽니다. 다른 문제를 읽고 닫으면 풀던 문제로 돌아옵니다.
 
 웹에서는 내장 제어로 연습합니다. 스마트팩토리 실습은 이번 버전에 포함되지 않습니다.
 
 ## 내 래더로 운전할 때
 
-[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.1)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
+[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.2)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
 
 |가상 PLC 예제|미쓰비시 GX Works2|LS XG5000|입출력표|
 |---|---|---|---|
@@ -42,5 +44,5 @@
 
 **가상 실습 전용입니다.** 실제 PLC나 설비에 연결하거나 내려받지 마세요. 시험과 대회를 참고한 학습 예제입니다. 시험 기관의 공식 채점 프로그램이 아닙니다.
 
-실행 파일에는 코드 서명이 없습니다. Windows에서 실행이 제한되면 학교 담당자에게 문의하세요. PowerShell에서 `Get-FileHash .\Binpan-MPS-Windows.zip -Algorithm SHA256`의 결과를 릴리스의 `.sha256` 파일과 대조할 수 있습니다.
+실행 파일에는 코드 서명이 없습니다. Windows에서 실행이 제한되면 학교 담당자에게 문의하세요. PowerShell에서 `Get-FileHash .\Binpan-MPS-Windows.zip -Algorithm SHA256`의 결과를 릴리스의 `.sha256` 파일과 대조할 수 있습니다. 해시의 대문자와 소문자는 구별하지 않습니다.
 
