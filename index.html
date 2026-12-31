@@ -49,7 +49,7 @@ function render(k) {
   document.title = f ? f.name + ' 실습' : '빈판(BinPan)';
   $('main').innerHTML = f ? `<div id="field"><div class="side" style="view-transition-name:hero"><img src="lab/img/${k}.jpg" alt=""><a class="pill" href="#">← 실습 고르기</a><div><h1>${f.name}</h1>${f.cert.map(c => `<span>${c}</span>`).join('')}</div></div>
       <div class="list">${f.sec.map(s => `<section><h2>${s.t}</h2>${s.p ? `<p>${s.p}</p>` : ''}<ol>${s.items.map(card).join('')}</ol></section>`).join('')}<section><p>파란 칸은 지금 할 수 있는 실습, 회색 칸은 준비 중입니다.</p></section></div></div>`
-    : `<div id="home"><h1>빈판<small>BinPan</small></h1><nav class="wall">${HOME.map(([n, c, h], i) => `<${h ? `a href="${h}"` : 'div'} class="p ${h ? 'go' : 'soon'}" style="--i:${i}"><img src="hero.jpg" alt=""><div><i>${h ? '지금 시작' : '준비 중'}</i><b>${n}</b>${c.map(t => `<span>${t}</span>`).join('')}</div></${h ? 'a' : 'div'}>`).join('')}</nav></div>`;
+    : `<div id="home"><h1>빈판<small>BinPan</small></h1><nav class="wall">${HOME.map(([n, c, h], i) => `<${h ? `a href="${h}"` : 'div'} class="p ${h ? 'go' : 'soon'}" style="--i:${i}"><img src="hero.jpg?v=d3928455" alt=""><div><i>${h ? '지금 시작' : '준비 중'}</i><b>${n}</b>${c.map(t => `<span>${t}</span>`).join('')}</div></${h ? 'a' : 'div'}>`).join('')}</nav></div>`;
   if(k==='elec')document.querySelector('#field .side div').insertAdjacentHTML('beforeend',
     '<nav class="elec-links" aria-label="전기기능사 1번 바로 실습"><a href="Elec.html?drill=hands#1">손맛 연습</a><a href="Elec.html?drill=fault#1">고장 찾기</a><a href="Elec.html?drill=exam#1">시험 보기</a></nav>');
   if(k==='elec') for(const link of document.querySelectorAll('a.it[href^="Elec.html#"]')) {
