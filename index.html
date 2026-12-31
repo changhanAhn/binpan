@@ -3,22 +3,21 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font:17px/1.5 "Pretendard Variable","Pretendard","Malgun Gothic",sans-serif;color:#14181b;background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #4c9bff;outline-offset:-3px}
-/* 첫 화면: 코인셀 공정 실장비 사진에 같은 자리의 디지털 트윈을 겹친 한 장을 다섯 조각으로 나눈다. */
+/* 첫 화면: 코인셀 공정 실장비 사진에 같은 자리의 디지털 트윈을 겹친 한 장을 다섯 조각으로 나눈다. 아직 만들지 않은 네 칸은 흑백으로만 보인다. */
 #home{position:relative;height:100vh;min-height:520px;background:#04080c;color:#fff;overflow:hidden}
 #home h1{position:absolute;z-index:2;left:26px;top:20px;margin:0;font-size:clamp(34px,3.2vw,60px);line-height:1.1;font-weight:800;letter-spacing:-.03em;pointer-events:none}#home h1 small{margin-left:.35em;font-size:.5em;font-weight:500;letter-spacing:.02em;color:#9fd4f5}
 .pill{padding:10px 20px;border-radius:99px;background:#fff;color:#14181b;font-weight:600;font-size:16px}.pill:hover{background:#dbe9f7}
 .wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .p{position:relative;min-width:0;overflow:hidden;animation:piece .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*90ms) both}
 @keyframes piece{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}.p:nth-child(even){animation-name:piece2}@keyframes piece2{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
-.p>img{position:absolute;top:0;left:calc(var(--i)*(-100% - 6px));width:calc(500% + 24px);max-width:none;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(1.08);transition:filter .35s}
-.p.go>img{filter:brightness(1.4)}.p:hover>img{filter:brightness(1.6)}
-.p::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0000 50%,#04080ca8 72%,#04080cea)}
-.p>div{position:absolute;z-index:2;left:26px;right:8px;bottom:36px;height:170px}
+.p>img{position:absolute;top:0;left:calc(var(--i)*(-100% - 6px));width:calc(500% + 24px);max-width:none;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) brightness(1.25) contrast(1.05);transition:filter .35s}
+.p.go>img{filter:brightness(1.15)}.p.go:hover>img{filter:brightness(1.3)}
+.p::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0000 60%,#060606a8 80%,#060606e6)}
+.p>div{position:absolute;z-index:2;left:26px;right:8px;bottom:30px}
 .p b{display:block;font-size:clamp(22px,2vw,38px);line-height:1.25;letter-spacing:-.02em;white-space:nowrap}.p span{display:block;font-size:16px;color:#c9d6e0}
 .p i{display:inline-block;font-style:normal;font-weight:700;font-size:14px;line-height:1;padding:8px 13px;border-radius:99px;margin-bottom:12px}
-.soon i{border:1px solid #7fb4d880;color:#d6e6f2;background:#06101880}
 .p.go i{background:#ffd43b;color:#14181b}.p.go b{font-size:clamp(34px,3vw,56px)}.p.go span{color:#fff}
-.p::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:#6fc6ff;opacity:.35}.p.go::after{height:6px;background:#ffd43b;opacity:1;transition:height .2s}.p.go:hover::after,.p.go:focus-visible::after{height:14px}
+.p::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:#fff;opacity:.18}.p.go::after{height:6px;background:#ffd43b;opacity:1;transition:height .2s}.p.go:hover::after,.p.go:focus-visible::after{height:14px}
 #field{display:grid;grid-template-columns:minmax(300px,31%) minmax(0,1fr);height:100vh}
 .side{position:relative;overflow:hidden;color:#fff;background:#101316}.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.side::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 25%,#0000 45%,#000d 88%)}.side .pill{position:absolute;z-index:1;left:26px;top:24px}.side div{position:absolute;z-index:1;left:30px;right:20px;bottom:34px}.side h1{margin:0 0 4px;font-size:44px;line-height:1.2;letter-spacing:-.03em}.side span{display:block;font-size:18px}
 .list{overflow:auto;padding:38px 44px 50px}section+section{margin-top:38px}h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}section>p{margin:0;color:#4d585f;font-size:16px}
@@ -36,12 +35,12 @@ a.it{background:#12406b;color:#fff;transition:transform .2s,background .2s}a.it 
 ::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover;overflow:clip}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
-@media(max-width:900px){#home{height:auto;min-height:100vh}.wall{position:static;grid-template-columns:1fr;gap:4px}.p{height:172px}.p.go{height:250px}.p>img{left:calc(var(--i)*-55vw);width:320vw;object-position:50% 40%}.p.go>img{object-position:50% 60%}.p>div{left:20px;bottom:14px;height:auto}#home h1{left:20px;top:16px}#field{display:block;height:auto}.side{height:260px}.side h1{font-size:34px}.list{padding:24px 18px 40px}}
+@media(max-width:900px){#home{height:auto;min-height:100vh}.wall{position:static;grid-template-columns:1fr;gap:4px}.p{height:172px}.p.go{height:250px}.p>img{left:var(--l,0);width:400vw;object-position:50% var(--y,24%)}.p:nth-child(2){--l:-82vw;--y:15%}.p:nth-child(3){--l:-138vw;--y:52%}.p:nth-child(4){--l:-226vw;--y:39%}.p:nth-child(5){--l:-300vw;--y:70%}.p>div{left:20px;bottom:14px;height:auto}#home h1{left:20px;top:16px}#field{display:block;height:auto}.side{height:260px}.side h1{font-size:34px}.list{padding:24px 18px 40px}}
 </style></head><body>
 <main id="main"></main>
 <script>
 const FIELD = {};
-const HOME = [['전기', ['전기기능사 공개문제 1~18번'], 'Elec.html'], ['자동화설비', ['기능사', '산업기사']], ['스마트팩토리', ['기능사', '산업기사']], ['설비보전', ['기능사', '산업기사', '기사']], ['WorldSkill', ['코인셀 라인', '디지털 트윈']]];
+const HOME = [['전기', ['전기기능사 공개문제 1~18번'], 'Elec.html'], ['자동화설비', ['기능사', '산업기사']], ['스마트팩토리', ['기능사', '산업기사']], ['설비보전', ['기능사', '산업기사', '기사']], ['WorldSkill', ['국제경진대회']]];
 const $ = id => document.getElementById(id); let last = '';
 const card = ([n, h, m], i) => `<li><${h ? `a href="${h}"` : 'div'} class="it"><i>${h ? `<small>${m || '열기'}</small>` : ''}${i + 1}</i><em>${n}</em></${h ? 'a' : 'div'}></li>`;
 function render(k) {
@@ -49,7 +48,7 @@ function render(k) {
   document.title = f ? f.name + ' 실습' : '빈판(BinPan)';
   $('main').innerHTML = f ? `<div id="field"><div class="side" style="view-transition-name:hero"><img src="lab/img/${k}.jpg" alt=""><a class="pill" href="#">← 실습 고르기</a><div><h1>${f.name}</h1>${f.cert.map(c => `<span>${c}</span>`).join('')}</div></div>
       <div class="list">${f.sec.map(s => `<section><h2>${s.t}</h2>${s.p ? `<p>${s.p}</p>` : ''}<ol>${s.items.map(card).join('')}</ol></section>`).join('')}<section><p>파란 칸은 지금 할 수 있는 실습, 회색 칸은 준비 중입니다.</p></section></div></div>`
-    : `<div id="home"><h1>빈판<small>BinPan</small></h1><nav class="wall">${HOME.map(([n, c, h], i) => `<${h ? `a href="${h}"` : 'div'} class="p ${h ? 'go' : 'soon'}" style="--i:${i}"><img src="hero.jpg?v=d3928455" alt=""><div><i>${h ? '지금 시작' : '준비 중'}</i><b>${n}</b>${c.map(t => `<span>${t}</span>`).join('')}</div></${h ? 'a' : 'div'}>`).join('')}</nav></div>`;
+    : `<div id="home"><h1>빈판<small>BinPan</small></h1><nav class="wall">${HOME.map(([n, c, h], i) => `<${h ? `a href="${h}"` : 'div'} class="p ${h ? 'go' : 'soon'}" style="--i:${i}"><img src="hero.jpg?v=41665254" alt=""><div>${h ? '<i>지금 시작</i>' : ''}<b>${n}</b><span>${c.join(' · ')}</span></div></${h ? 'a' : 'div'}>`).join('')}</nav></div>`;
   if(k==='elec')document.querySelector('#field .side div').insertAdjacentHTML('beforeend',
     '<nav class="elec-links" aria-label="전기기능사 1번 바로 실습"><a href="Elec.html?drill=hands#1">손맛 연습</a><a href="Elec.html?drill=fault#1">고장 찾기</a><a href="Elec.html?drill=exam#1">시험 보기</a></nav>');
   if(k==='elec') for(const link of document.querySelectorAll('a.it[href^="Elec.html#"]')) {
