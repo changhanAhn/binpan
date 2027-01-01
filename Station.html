@@ -435,19 +435,6 @@ footer [aria-expanded=true]{background:#e7f1ff;color:#0a58c2;border-color:#a3c5f
 #binpanPaper .bp-bar span{font-size:13px;margin-left:14px;color:#c7d9e7}
 #binpanPaper .bp-bar button{color:#fff;background:#ffffff0d;border-color:#98afbf7f;min-height:36px}
 #binpanPaper .bp-scroll{padding:21px 26px;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
-#binpanPaper.bp-start{height:fit-content}
-#binpanPaper .bp-intro{padding:9px 0 10px}
-#binpanPaper .bp-intro h2{font-size:23px;letter-spacing:-.04em;margin-bottom:20px}
-#binpanPaper .bp-grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:12px}
-#binpanPaper .bp-grades button{
-  flex-direction:column;align-items:flex-start;padding:20px;min-width:0;text-align:left;
-  background:linear-gradient(148deg,#f5f9fb,#eaf2f7);position:relative;border-radius:13px
-}
-#binpanPaper .bp-grades button::after{content:"";width:8px;height:8px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg);position:absolute;top:27px;right:20px}
-#binpanPaper .bp-grades button:hover{background:#e1f4f1;border-color:#00786c}
-#binpanPaper .bp-grades b{font-size:21px}
-#binpanPaper .bp-grades span{font-size:14px;line-height:1.45;font-weight:520;margin:8px 0 24px}
-#binpanPaper .bp-grades small{color:var(--teal);font-size:13px;margin-top:auto;font-weight:700}
 #binpanPaper .bp-choices,#binpanPaper .bp-files{display:flex;gap:6px;margin-bottom:10px}
 #binpanPaper .bp-choices button{flex:1}
 #binpanPaper .bp-nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}
@@ -482,15 +469,9 @@ footer [aria-expanded=true]{background:#e7f1ff;color:#0a58c2;border-color:#a3c5f
 #drawer #allPapers{width:100%;margin:6px 0 10px;background:#e3f4f2;color:#005d59;padding:9px 10px;font-weight:bold;min-height:39px}
 @media(max-width:640px),(max-height:515px){
   #binpanPaper{font-size:14px;max-height:100dvh;width:100%;height:100dvh;border-radius:0}
-  #binpanPaper.bp-start{width:min(480px,calc(100vw - 20px));border-radius:14px;max-height:calc(100dvh - 16px)}
   #binpanPaper .bp-bar{padding:calc(11px + env(safe-area-inset-top)) 16px 11px}
   #binpanPaper .bp-bar b{font-size:17px}
   #binpanPaper .bp-bar span{font-size:12px;display:block;margin:0}
-  #binpanPaper .bp-grades{grid-template-columns:1fr;gap:9px}
-  #binpanPaper .bp-grades button{padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
-  #binpanPaper .bp-grades span{margin:0;grid-row:2;grid-column:1/-1}
-  #binpanPaper .bp-grades small{margin:0}
-  #binpanPaper .bp-intro h2{font-size:20px;margin-bottom:14px}
   #binpanPaper .bp-scroll{padding:14px 16px}
   #binpanPaper .bp-choices button{padding:5px 3px;font-size:14px}
   #binpanPaper .bp-types button{font-size:13px}
@@ -507,10 +488,6 @@ footer [aria-expanded=true]{background:#e7f1ff;color:#0a58c2;border-color:#a3c5f
   #binpanPaper .bp-actions .bp-begin{font-size:14px;padding:8px 15px}
 }
 @media(orientation:landscape) and (max-height:515px){
-  #binpanPaper.bp-start{width:min(735px,calc(100vw - 42px))}
-  #binpanPaper .bp-grades{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
-  #binpanPaper .bp-grades button{display:flex;padding:14px}
-  #binpanPaper .bp-grades span{margin-block:3px}
   #binpanPaper .bp-bar span{display:inline;margin-left:8px}
   #binpanPaper .bp-bar{padding:5px 18px}
   #binpanPaper .bp-actions{padding-block:5px}
@@ -650,7 +627,120 @@ body[data-lesson=wire] .hint{display:none}
 }
 
 </style>
-</head>
+<script data-rig="auto">// The tour uses the normal rigs with a separate camera surface. No board controls or PLC commands.
+(() => {
+  'use strict';
+  if(new URLSearchParams(location.search).get('view')!=='3d')return;
+  const key=document.currentScript.dataset.rig;
+  const configs={
+    e:['#bench','cam','전기기능사',[['panel','제어판'],['low','기구'],['wall','전체'],['power','차단기']]],
+    auto:['#host','view','자동화설비',[['overall','전체'],['plc','미쓰비시','gx'],['plc','LS','xg'],['feed','공급'],['outputs','조작반']]],
+    m:['#desk','eye','설비보전',[['whole','전체'],['rack','전기 회로'],['valve','밸브'],['rod','실린더']]],
+    w:['#host','shot','WorldSkills',[['overall','전체'],['bench','작업대'],['identify','검사부'],['cabinet','결선판'],['panel','HMI']]]
+  };
+  const [host,attr,title,views]=configs[key];
+  if((key==='e'&&location.hash!=='#1')||(key==='auto'&&location.hash!=='#industrial')||
+     (key==='m'&&location.hash!=='#E1-2')||(key==='w'&&location.hash))return;
+  const $=s=>document.querySelector(s);
+  const style=document.createElement('style');
+  style.textContent=`
+    html.bp-view,html.bp-view body{height:100%;max-height:100%;overflow:hidden!important;background:#f3f6f9!important}
+    html.bp-view{--tb:calc(60px + env(safe-area-inset-top));--bb:calc(76px + env(safe-area-inset-bottom))}
+    html.bp-view body *{visibility:hidden!important}
+    html.bp-view body ${host},html.bp-view #bp-orbit{
+      position:fixed!important;inset:var(--tb) 0 var(--bb)!important;height:auto!important;width:auto!important;
+      min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
+      margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+    html.bp-view body ${host},html.bp-view body ${host}>canvas:first-of-type{visibility:visible!important}
+    html.bp-view #bp-screen{position:fixed;z-index:2147483500;inset:0;pointer-events:none;
+      font:16px/1.4 "Pretendard Variable","Pretendard","Malgun Gothic",sans-serif;color:#f8fcff;letter-spacing:-.025em}
+    html.bp-view body #bp-screen,html.bp-view #bp-screen *{visibility:visible!important;box-sizing:border-box}
+    html.bp-view #bp-screen a,html.bp-view #bp-screen button{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;
+      padding:0 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;border:0;min-width:42px;min-height:44px;
+      flex-shrink:0;cursor:pointer;pointer-events:auto}
+    #bp-title,#bp-shots{position:absolute;left:0;right:0;display:flex;align-items:center;background:#0c1d2c;pointer-events:auto}
+    #bp-title{top:0;justify-content:space-between;gap:6px;height:var(--tb);padding:env(safe-area-inset-top) 13px 0}
+    #bp-screen #bp-title a:first-child{font-size:19px;font-weight:730;gap:5px;padding:0}
+    #bp-screen #bp-title img{width:33px;height:auto;flex:none}
+    #bp-screen #bp-title small{font-size:11px;color:#bdd2e4}
+    #bp-screen #bp-title a:last-child{font-size:14px;font-weight:630;background:#223a4e;border-radius:10px}
+    #bp-screen #bp-orbit{pointer-events:auto;touch-action:none;cursor:grab;outline-offset:-4px;background:transparent}
+    #bp-screen #bp-orbit:active{cursor:grabbing}
+    #bp-screen #bp-shots{bottom:0;height:var(--bb);gap:6px;padding:0 10px env(safe-area-inset-bottom);
+      overflow-x:auto;justify-content:safe center;scrollbar-width:none}
+    html.bp-view #bp-shots button{border-radius:10px;padding:0 clamp(8px,2.6vw,17px);background:#21384c;
+      font-size:clamp(13px,3.6vw,16px);font-weight:680;white-space:nowrap}
+    html.bp-view #bp-shots [aria-pressed=true]{background:#ffda50;color:#102234}
+    #bp-screen #bp-help{position:absolute;bottom:calc(var(--bb) + 14px);left:50%;transform:translateX(-50%);
+      padding:9px 15px;min-width:max-content;border-radius:20px;background:#122c43e8;color:white;pointer-events:none;
+      font-size:14px;font-weight:540;text-align:center}
+    #bp-screen #bp-help[hidden]{display:none}
+    html.bp-view #bp-screen .bp-wait{display:grid;place-content:center;background:#f3f6f9;inset:var(--tb) 0 var(--bb);
+      position:absolute;color:#17395b;font-size:16px;text-align:center;pointer-events:auto}
+    html.bp-view #bp-screen .bp-wait a{color:#0a5270;text-decoration:underline}
+    @media(max-width:380px){html.bp-view #bp-shots button{padding-inline:6px}#bp-screen #bp-shots{padding-inline:5px;gap:4px}}
+    @media(max-height:550px){html.bp-view{--tb:calc(49px + env(safe-area-inset-top));--bb:calc(52px + env(safe-area-inset-bottom))}
+      #bp-screen #bp-help{bottom:calc(var(--bb) + 5px);font-size:13px;padding:5px 11px}}
+  `;
+  document.head.append(style);document.documentElement.classList.add('bp-view');
+  let screen,orbit,camera,active=0;
+  function mount(){
+    if(screen)return;
+    screen=document.createElement('div');screen.id='bp-screen';
+    const home=$('#brand')?.href||'index.html',gallery=home+'?tour='+key;
+    screen.innerHTML='<div id="bp-title"><a aria-label="빈판(BinPan) 첫 화면"><img alt=""><span>빈판<small>(BinPan)</small></span></a>'+
+      '<a>둘러보기로</a></div><div id="bp-orbit" tabindex="0"></div>'+
+      '<div id="bp-shots" role="group" aria-label="장비 시점"></div><div id="bp-help" role="status"></div>'+
+      '<div class="bp-wait" role="status"></div>';
+    document.body.append(screen);
+    const links=screen.querySelectorAll('#bp-title a');
+    links[0].href=home;links[1].href=gallery;
+    const brand=$('#brand img');if(brand)links[0].firstChild.src=brand.src;
+    const wait=$('#bp-screen .bp-wait'),help=$('#bp-help');
+    wait.textContent=title+' 장비를 불러옵니다';
+    orbit=$('#bp-orbit');
+    orbit.setAttribute('aria-label',title+' 3D 장비. 한 손가락으로 돌리고 두 손가락으로 확대하세요.');
+    const buttons=views.map(([pose,name,brand],i)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=name;
+      b.onclick=()=>{
+        help.hidden=true;
+        if(brand)$('[data-brand="'+brand+'"]').click();
+        if(key==='e')window.ElecBench?.look(pose,false);
+        else $('[data-'+attr+'="'+pose+'"]')?.click();
+        active=i;buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===i)));
+      };
+      $('#bp-shots').append(b);return b;
+    });
+    function started(){help.hidden=true;buttons.forEach(btn=>btn.setAttribute('aria-pressed','false'));}
+    orbit.addEventListener('pointerdown',started);
+    orbit.addEventListener('wheel',started,{passive:true});
+    addEventListener('resize',()=>{if(!wait.isConnected)buttons[active].click();});
+    const timeout=performance.now()+35000;
+    function loading(){
+      const canvas=$(host+' canvas'),ok=canvas&&camera&&canvas.clientWidth>0&&(
+        key==='e'?window.ElecBench?.loaded():key==='m'?$('#startup')?.hidden:
+        key==='auto'?$('#loading')?.hidden:!!$('[data-shot=overall]'));
+      if(ok){
+        buttons[0].click();wait.remove();
+        help.textContent='손가락으로 회전 · 두 손가락으로 확대';help.hidden=false;
+        document.title=title+' 3D 둘러보기 | 빈판(BinPan)';
+        return;
+      }
+      if(performance.now()<timeout)requestAnimationFrame(loading);
+      else{
+        wait.textContent='3D 화면을 열지 못했습니다.';
+        const back=document.createElement('a');back.href=gallery;back.textContent='사진으로 보기';wait.append(back);
+      }
+    }
+    requestAnimationFrame(loading);
+  }
+  window.BinpanViewer={
+    surface(cam){camera=cam;mount();return orbit;},
+    pose(){return camera?.position.toArray();}
+  };
+  addEventListener('DOMContentLoaded',mount,{once:true});
+})();
+</script></head>
 <body>
 <header class="bar">
   <div class="title">
@@ -746,7 +836,7 @@ body[data-lesson=wire] .hint{display:none}
       <p id="target"></p><p id="address"></p>
       <p id="linkHelp"></p><p id="reason" role="status"></p>
       <button id="connect" class="primary">연결</button>
-      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.2/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
+      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.3/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
     </section>
   </section>
   <aside id="drawer" hidden>
@@ -11369,7 +11459,7 @@ return update(now);
    const rim=new T.DirectionalLight(0xe5f1ff,.57);rim.position.set(45,72,70);scene.add(rim);
    renderer.toneMapping=T.NeutralToneMapping;
    renderer.toneMappingExposure=1.02;
-   const controls=new OrbitControls(camera,dom);
+   const controls=new OrbitControls(camera,window.BinpanViewer?.surface(camera)||dom);
    controls.minDistance=10;controls.maxDistance=1250;controls.maxPolarAngle=pi*.565;
    controls.zoomSpeed=1.1;controls.rotateSpeed=.65;
    controls.screenSpacePanning=true;controls.zoomToCursor=true;
@@ -12873,9 +12963,16 @@ return update(now);
 
 </script>
 <script>
-/* 응시자가 종목·등급별 문제를 읽고, 현재 회로를 바꾸지 않은 채 문제지로 돌아온다. */
+/* 응시자가 자격별 문제를 읽고, 현재 회로를 바꾸지 않은 채 문제지로 돌아온다. */
 (function(){
   'use strict';
+  // Keep previously shared links useful without showing an entrance page.
+  const old=location.hash.match(/^#choose(?:-([FIE]))?$/);
+  if(old){
+    const go=document.getElementById('grade')?({F:'F1-1',I:'I1-1'}[old[1]]||'E1-2'):
+      old[1]==='F'?'basic':'industrial';
+    history.replaceState(history.state,'','#'+go);
+  }
   const grade={F:'기능사',I:'산업기사',E:'기사'},two=n=>String(n).padStart(2,'0');
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // The original PDFs are served by the examination board, on an explicit click only.
@@ -13012,41 +13109,33 @@ return update(now);
     const d=document.createElement('dialog');
     d.id='binpanPaper';d.setAttribute('aria-labelledby','bpName');document.body.append(d);
     const course=auto?'자동화설비':'설비보전';
-    let g,t,n,first=false;
+    let g,t,n;
     function unit(){
       const name=auto?'시험 2 · PLC 제어 작업':t+'과제 · '+papers[g+t][2];
       const size=auto?(g==='F'?BinpanBasicTasks:BinpanStationTasks).cases.length:t===4?1:8;
       const facts=auto?automation(g,n):t===3?plate(g,n):t===4?gear():fluid(g,t,n);
       const options=auto?'':('<div class="bp-choices bp-types" role="group" aria-label="과제 고르기">'+
         ['공기압','유압',g==='E'?'보수 용접':'가공·용접',...(g==='F'?['감속기']:[])].map((u,i)=>chip('topic',i+1,u,t===i+1)).join('')+'</div>');
-      return '<div class="bp-choices" role="group" aria-label="자격 등급">'+grades.map(k=>chip('grade',k,grade[k],k===g)).join('')+'</div>'+
+      return '<div class="bp-choices" role="group" aria-label="자격 종목">'+grades.map(k=>chip('grade',k,grade[k],k===g)).join('')+'</div>'+
         options+'<nav class="bp-nums" aria-label="공개문제 번호">'+
         Array.from({length:size},(_,m)=>chip('num',m+1,two(m+1),m+1===n)).join('')+'</nav>'+
         '<article><div class="bp-folio"><div><h2>공개문제 '+two(n)+'</h2><strong>'+esc(name)+'</strong></div>'+
         '<div class="bp-meta"><b>과제 전체 '+facts.time+'분</b><span>PDF '+facts.pages+'쪽</span></div></div>'+
         source(auto?'A'+g:g+t)+facts.body+'</article>';
     }
-    function choose(){
-      return '<div class="bp-intro"><h2>등급을 선택하세요</h2><div class="bp-grades">'+grades.map(k=>{
-        const title=auto?(k==='F'?'실린더 제어와 공작물 분류':'승강·이송 제어와 창고 저장'):
-          ({F:'회로 구성과 감속기 조립',I:'시스템 설계와 구성',E:'시스템 진단과 보수'})[k];
-        const count=auto?(k==='F'?20:15):k==='F'?25:24;
-        return '<button type="button" data-grade="'+k+'"><b>'+grade[k]+'</b><span>'+title+'</span><small>공개문제 '+count+'개</small></button>';
-      }).join('')+'</div></div>';
-    }
     function render(focus){
       const old=d.querySelector('.bp-scroll')?.scrollTop||0;
       const code=auto?g+'-'+n:g+t+'-'+n;
-      const isHere=!first&&code===current();
+      const isHere=code===current();
+      const practice=isHere&&(auto||t>=3||config.solving());
       const note=auto?'PLC 제어 작업':'2027년 제1회 적용';
-      d.classList.toggle('bp-start',!g);
       d.innerHTML='<div class="bp-bar"><div><b id="bpName">'+course+' 공개문제</b><span>'+note+'</span></div>'+
-        '<button type="button" data-close aria-label="'+(first?'첫 화면으로':'닫기')+'">'+(first?'첫 화면':'닫기')+'</button></div>'+
-        '<div class="bp-scroll">'+(g?unit():choose())+'</div>'+
-        (g?'<div class="bp-actions">'+(first?'<button type="button" data-back>등급 선택</button>':'')+
+        '<button type="button" data-close>닫기</button></div>'+
+        '<div class="bp-scroll">'+unit()+'</div>'+
+        '<div class="bp-actions">'+
           (config.detail&&isHere&&t<3?'<button type="button" data-detail>과제 조건</button>':'')+
-          (first&&!auto&&t<3?'<button type="button" data-example>시범 회로</button>':'')+
-          '<button type="button" class="bp-begin" data-begin>'+(isHere?'실습 계속':!auto&&t<3?'문제 풀기':'실습 시작')+'</button></div>':'');
+          (!auto&&t<3&&(!isHere||practice)?'<button type="button" data-example>시범 회로</button>':'')+
+          '<button type="button" class="bp-begin" data-begin>'+(practice?'실습 계속':!auto&&t<3?'문제 풀기':'실습 시작')+'</button></div>';
       const detail=d.querySelector('[data-circuit]');
       if(detail)detail.addEventListener('toggle',()=>{
         if(!detail.open||detail.querySelector('svg'))return;
@@ -13061,23 +13150,18 @@ return update(now);
       if(focus)d.querySelector(focus)?.focus({preventScroll:true});
       d.querySelector('.bp-scroll').scrollTop=focus?.includes('data-num')?old:0;
     }
-    function quit(){
-      if(first){location.href=document.querySelector('a#brand').href;return;}
-      d.close();
-    }
-    d.addEventListener('cancel',e=>{e.preventDefault();quit();});
     d.addEventListener('click',e=>{
       const el=e.target.closest('button');if(!el)return;
       const k=el.dataset;
-      if('close' in k)return quit();
+      if('close' in k)return d.close();
       if('detail' in k){d.close();config.detail();return;}
-      if('back' in k){g=null;render('[data-grade]');return;}
       if(k.grade){g=k.grade;t=n=1;render('[data-grade="'+g+'"]');return;}
       if(k.topic){t=Number(k.topic);n=1;render('[data-topic="'+t+'"]');return;}
       if(k.num){n=Number(k.num);render('[data-num="'+n+'"]');return;}
       if('begin' in k||'example' in k){
-        if(!first&&(auto?g+'-'+n:g+t+'-'+n)===current()){d.close();return;}
-        const msg=begin({g,t,n,example:'example' in k,first});
+        if((auto?g+'-'+n:g+t+'-'+n)===current()&&
+          (auto||t>=3||config.solving()===!('example' in k))){d.close();return;}
+        const msg=begin({g,t,n,example:'example' in k});
         if(!msg)d.close();
         else{
           d.querySelector('.bp-warning')?.remove();
@@ -13086,15 +13170,11 @@ return update(now);
         }
       }
     });
-    function open(landing=false,which=null){
-      first=landing;
-      if(landing){g=grades.includes(which)?which:null;t=n=1;}
-      else{const code=current();g=code[0];t=auto?1:+code[1];n=+code.split('-')[1];}
-      render(g?'[data-num="'+n+'"]':'[data-grade]');
+    function open(){
+      const code=current();g=code[0];t=auto?1:+code[1];n=+code.split('-')[1];
+      render('[data-num="'+n+'"]');
     }
-    const route=location.hash.match(/^#choose(?:-([FIE]))?$/);
-    if(!location.hash||route)open(true,route?.[1]);
-    return {open:()=>open(false),get active(){return d.open;}};
+    return {open,get active(){return d.open;}};
   }
   window.BinpanPapers={mount};
 })();
