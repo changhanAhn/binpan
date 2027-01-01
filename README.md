@@ -2,7 +2,7 @@
 
 전기·자동화설비·설비보전을 준비하는 수험생과 WorldSkills 실습생을 위한 가상 실습실입니다. 기구를 배치하고 직접 결선한 뒤 장비가 어떻게 움직이는지 확인하세요.
 
-**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.3)
+**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.4)
 
 ## 처음 시작할 때
 
@@ -25,7 +25,7 @@
 
 ## 내 래더로 운전할 때
 
-[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.3)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
+[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.4)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
 
 |가상 PLC 예제|미쓰비시 GX Works2|LS XG5000|입출력표|
 |---|---|---|---|
