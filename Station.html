@@ -387,6 +387,76 @@ footer [aria-expanded=true]{background:#e7f1ff;color:#0a58c2;border-color:#a3c5f
 @media(max-width:840px){.tools #fullscreen{display:none}}
 @media(max-width:415px){.bar #guide{padding-inline:5px}.bar .tools{gap:4px}}
 
+/* Keep the two exams beside the problem number, even while a drawer is open. */
+#stationCourse{
+  margin:0;width:94px;height:34px;padding:0 23px 0 10px;cursor:pointer;appearance:none;
+  font-size:14px;font-weight:650;letter-spacing:-.025em;touch-action:manipulation;
+  border:1px solid #53667d;border-radius:7px;color:#f5f9ff;background-color:#23354b;
+  background-image:linear-gradient(45deg,transparent 50%,#bbd4eb 50%),linear-gradient(135deg,#bbd4eb 50%,transparent 50%);
+  background-size:5px 5px;background-repeat:no-repeat;
+  background-position:right 13px center,right 8px center
+}
+#stationCourse:hover{background-color:#344b66}
+#stationCourse option{background-color:#fff;color:#172337}
+@media(max-width:1370px){
+  .bar:has(#linkState:not([hidden])){gap:8px;padding-inline:14px}
+  .bar .title{gap:8px}
+}
+@media(max-width:1240px){
+  #stationCourse{width:83px;font-size:13px;padding:0 20px 0 7px}
+  body:not([data-lesson]) .bar:has(#linkState:not([hidden])) h1{display:none}
+}
+@media(max-width:1120px){
+  .bar #linkState span{display:none}
+  .bar #linkState{padding-inline:5px}
+  .bar #sources button{padding-inline:10px}
+}
+@media(max-width:1010px){
+  .bar #ioToggle i{display:none}
+  .bar #brand:after{display:none}
+  .bar #plcs button{padding-inline:7px}
+  .bar #sources button{font-size:12px;padding-inline:7px}
+  .bar .tools #ioToggle{padding-inline:7px}
+}
+@media(max-width:940px){
+  #stationCourse{width:72px;padding:0 16px 0 5px;font-size:12px;height:30px;
+    background-size:4px 4px;background-position:right 9px center,right 5px center}
+  .bar #brand{font-size:18px}
+  .bar .title{gap:5px}
+  .bar,.bar:has(#linkState:not([hidden])){padding-inline:9px;gap:5px}
+}
+@media(max-width:880px) and (min-width:671px),(max-width:374px){
+  .bar #caseEntry span{display:none}
+  .bar #caseEntry i{display:inline-block}
+  .bar #caseEntry{padding-inline:5px}
+}
+@media(max-width:760px){
+  .bar #plcs button,.bar #sources button{padding-inline:5px}
+}
+@media(max-width:670px) and (orientation:landscape){
+  .bar:has(#stationCourse:not([hidden])){display:grid;grid-template-columns:2fr 3fr;
+    grid-template-areas:"a a" "b c";height:auto;min-height:0;padding-block:3px;row-gap:1px}
+  .bar .title{grid-area:a;justify-self:start}
+  .bar .tools{grid-area:a;justify-self:end}
+  .bar #plcs{grid-area:b}
+  .bar #sources{grid-area:c}
+  .bar #plcs button,.bar #sources button{flex:1}
+  .bar .binpan{min-height:33px}
+}
+@media(max-width:435px){
+  .bar,.bar:has(#linkState:not([hidden])){padding-inline:6px;gap:3px}
+  .bar #brand{font-size:16px}
+  .bar .title{gap:4px}
+  #stationCourse{width:65px;font-size:11px;height:29px}
+  .bar #plcs button,.bar #sources button{padding-inline:4px}
+  .bar .tools{gap:2px}
+  .bar #linkState{padding-inline:2px}
+}
+@media(max-width:350px){
+  .bar .tools #ioToggle,.bar #caseEntry{padding-inline:4px}
+  .bar #guide{padding-inline:4px}
+}
+
 </style>
 <style>
 /* 실습 화면의 왼쪽 위 표식 하나로 종목 선택으로 돌아간다. */
@@ -745,7 +815,11 @@ body[data-lesson=wire] .hint{display:none}
 <header class="bar">
   <div class="title">
     <a id="brand" class="binpan" href="index.html" aria-label="빈판(BinPan) 첫 화면" title="첫 화면으로"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA1MiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBseSIgeDE9IjAiIHkxPSIwIiB4Mj0iLjIyIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNkNjk5NWQiLz48c3RvcCBvZmZzZXQ9Ii4yNSIgc3RvcC1jb2xvcj0iI2MzODY0YiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjYjg3NjQwIi8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiNjMTgzNDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhNzY4MzciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImVkZ2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNjkzYTIwIi8+PHN0b3Agb2Zmc2V0PSIuMjMiIHN0b3AtY29sb3I9IiM5MTUzMmEiLz48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iIzgzNDcyNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVmMzIxZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0iZmFjZSI+PHJlY3QgeD0iMS41IiB5PSIzIiB3aWR0aD0iNjEiIGhlaWdodD0iNDIiIHJ4PSIxLjIiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8cmVjdCB4PSIxIiB5PSI2IiB3aWR0aD0iNjIiIGhlaWdodD0iNDMuNSIgcng9IjEuNiIgZmlsbD0idXJsKCNlZGdlKSIvPgogIDxwYXRoIGQ9Ik0xIDQ3LjJINjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RlOWM1YSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNzgiLz4KICA8cmVjdCB4PSIxLjUiIHk9IjMiIHdpZHRoPSI2MSIgaGVpZ2h0PSI0MiIgcng9IjEuMiIgZmlsbD0idXJsKCNwbHkpIiBzdHJva2U9IiNkZmFjNzQiLz4KICA8ZyBjbGlwLXBhdGg9InVybCgjZmFjZSkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBzdHJva2U9IiM3YTQwMWMiIG9wYWNpdHk9Ii40NiIgZD0iTTAgN0MxOSA5IDM2IDQgNTEgN1M2MiA2IDY4IDZNLTEgMTNDMTQgMTUgMjkgOCA0MCAxMVM1MiAxNSA2NSAxM00tMSAyNUMxMSAyNCAxNyAyNyAzMyAyNVM1MyAyMiA2NiAyNE0tMiAzN1E4IDM1IDIyIDM3VDQ5IDM3VDY1IDM2TTAgNDFDMTIgMzkgMjEgNDUgNDMgNDFRNTEgMzkgNjUgNDIiLz4KICAgIDxwYXRoIHN0cm9rZT0iIzcxM2IxZCIgb3BhY2l0eT0iLjU2IiBzdHJva2Utd2lkdGg9IjEuMyIgZD0iTS0xIDE3QzExIDE5IDIyIDE4IDMwIDE2QzQyIDEzIDQ1IDIwIDYzIDE4TS0xIDIxUTIwIDIzIDMwIDIwQzQyIDE2IDUxIDI0IDY3IDIwTS0xIDMxQzE2IDMwIDE1IDM1IDM0IDMxUzU3IDI4IDY2IDI5Ii8+CiAgICA8cGF0aCBzdHJva2U9IiNmZmNmOGEiIG9wYWNpdHk9Ii41OCIgZD0iTS0yIDlRMTIgMTAgMjEgOFQ0NiA5TTkgMjdRMjQgMjkgNDIgMjZUNjYgMjdNLTEgMzNRMTQgMzYgMzEgMzRUNjUgMzJNMTYgMThRMjcgMTkgMzMgMTdUNDggMThNNDIgMTRRNTEgMTcgNjUgMTUiLz4KICAgIDxwYXRoIHN0cm9rZT0iIzhkNGEyMyIgc3Ryb2tlLXdpZHRoPSIuNjUiIGQ9Ik0tMiAyOFExMCAyNyAyMSAyOVQ0OCAyN1Q2OCAyNk0yIDExUTE0IDEyIDIyIDEwTTM5IDM5UTQ2IDM0IDYxIDM4TTEgMTlRMTYgMjEgMjMgMjAiLz4KICA8L2c+Cjwvc3ZnPgo=" width="38" height="31" alt=""><span>빈판<small lang="en">(BinPan)</small></span></a>
-    <h1>자동화설비산업기사</h1>
+    <h1>자동화설비</h1>
+    <select id="stationCourse" aria-label="자격 종목" autocomplete="off" hidden>
+      <option value="F">기능사</option>
+      <option value="I">산업기사</option>
+    </select>
     <button id="exercise" aria-expanded="false" aria-controls="drawer" title="공개문제 선택·운전 조건"><span>공개 01</span><i data-icon="down"></i></button>
   </div>
   <nav id="plcs" aria-label="PLC 장착 기종">
@@ -836,7 +910,7 @@ body[data-lesson=wire] .hint{display:none}
       <p id="target"></p><p id="address"></p>
       <p id="linkHelp"></p><p id="reason" role="status"></p>
       <button id="connect" class="primary">연결</button>
-      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.4/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
+      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.5/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
     </section>
   </section>
   <aside id="drawer" hidden>
@@ -12967,12 +13041,17 @@ return update(now);
 (function(){
   'use strict';
   // Keep previously shared links useful without showing an entrance page.
-  const old=location.hash.match(/^#choose(?:-([FIE]))?$/);
-  if(old){
+  function resolveSharedLink(){
+    const old=location.hash.match(/^#choose(?:-([FIE]))?$/);
+    if(!old)return;
     const go=document.getElementById('grade')?({F:'F1-1',I:'I1-1'}[old[1]]||'E1-2'):
       old[1]==='F'?'basic':'industrial';
     history.replaceState(history.state,'','#'+go);
   }
+  // This script loads before the trainers. Resolve fragments before their
+  // hashchange handlers choose a machine, including in an already open tab.
+  resolveSharedLink();
+  addEventListener('hashchange',resolveSharedLink);
   const grade={F:'기능사',I:'산업기사',E:'기사'},two=n=>String(n).padStart(2,'0');
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // The original PDFs are served by the examination board, on an explicit click only.
@@ -13246,12 +13325,14 @@ return update(now);
    (id==='play'||id==='stop'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+
    (id==='pause'?4:1.85)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[id]+'"/></svg>';
  for(const i of all('[data-icon]'))i.innerHTML=icon(i.dataset.icon);
+ const selector=$('stationCourse'),currentCourse=basic?'F':'I';
+ if(bench)document.querySelector('h1').textContent='자동화설비산업기사';
+ else {selector.value=currentCourse;selector.hidden=false;}
  if(basic){
    $('caseEntry').hidden=true;
    document.body.classList.add('basic');
    const name='자동화설비기능사';
    document.title=name+' | 빈판(BinPan)';
-   document.querySelector('h1').textContent=name;
    $('stage').setAttribute('aria-label',name+' 장비');
    for(const el of all('.position,[data-view=pick],[data-view=rack],[data-view=panel],[data-view=amp],[data-view=servo],'+
        '[data-load=vacPlus],[data-tab=d],#stationTable,.readout,.row.jog,.row.input,[data-press=pause],[data-press=finish]'))el.hidden=true;
@@ -13277,7 +13358,7 @@ return update(now);
  const pressButtons=all('[data-press]'),axisButtons=all('[data-axis]'),loadButtons=all('[data-load]');
  const pauseButton=document.querySelector('[data-press=pause]'),stopButton=document.querySelector('[data-press=emergency]');
  let m=makeMachine(latchedStop()),run=new LocalRun(m,number),manual={},absolute=false,view=null;
- let source='local',brand=case2&&history.state?.rigBrand==='xg'?'xg':'gx',pane='',tab='x',pinRows=[],noticeTimer,externalMessage='';
+ let source='local',brand=history.state?.rigBrand==='xg'?'xg':'gx',pane='',tab='x',pinRows=[],noticeTimer,externalMessage='';
  let changed=true,time=0,elapsed=0,lastFrame=0,previousStock='',previousIO='',previousState='';
  let neutral=false,prevNotice='';
  let recentCmd='',armed=false,liveWord=null,waitingDrives=0,armRequest=0;
@@ -13473,19 +13554,37 @@ return update(now);
  });
  $('exercise').onclick=()=>showPane(pane==='exam'?'':'exam');
  if(!bench){
-   const papers=BinpanPapers.mount({
-     auto:true,current:()=> (basic?'F':'I')+'-'+number,
-     begin:({g,n})=>{
-       if(source!=='local'||link.state!=='off')return '연동을 해제한 뒤 문제를 바꾸세요.';
-       if(run.stage||m.resetting||m.stopEdge||m.rail.command)return '운전을 멈춘 뒤 문제를 바꾸세요.';
-       const next=g==='F'?'basic':'station';
-       const url=next==='basic'?'#basic':'#industrial';
-       history.replaceState({...history.state,[next+'Task']:n,estop:!!m.buttons.emergency},'',url);
-       if(next!==course){location.reload();return;}
-       if(!pick(n))return '문제를 바꿀 수 없습니다.';
-       if(innerWidth>900)showPane('exam');
+   // Both entry points use the same checks. Only a paper explicitly changes
+   // the question number. The toolbar restores the last number in this tab.
+   function begin({g,n}){
+     if(source!=='local'||link.state!=='off')return '단독 운전을 선택한 뒤 바꾸세요.';
+     const next=g==='F'?'basic':'station';
+     if(next!==course){
+       if(m.buttons.emergency)return '비상정지 중에는 장비를 바꿀 수 없습니다.';
+       if(m.fault)return '장비 초기화 후 바꾸세요.';
+       if(m.returnHeld||m.waitReturn||m.programStop)return '원점 복귀를 마친 뒤 장비를 바꾸세요.';
+       if(m.carried||m.motors.belt||m.motors.rpm||m.signals.busy||
+          Object.values(m.velocity).some(Boolean)||Object.values(m.delay).some(ms=>ms>0))
+         return '장비가 멈춘 뒤 바꾸세요.';
+       if(Object.keys(manual).some(id=>manual[id]&&m.coils[id]))
+         return '수동 출력을 끄거나 장비를 초기화한 뒤 바꾸세요.';
      }
-   });
+     if(run.stage||m.resetting||m.stopEdge||m.rail.command)return '운전을 멈춘 뒤 문제를 바꾸세요.';
+     const state={...history.state,rigBrand:brand,estop:!!m.buttons.emergency};
+     if(n!==undefined)state[next+'Task']=n;
+     history.replaceState(state,'',next==='basic'?'#basic':'#industrial');
+     if(next!==course){location.reload();return;}
+     if(!pick(n))return '문제를 바꿀 수 없습니다.';
+     if(innerWidth>900)showPane('exam');
+   }
+   selector.onchange=()=>{
+     const g=selector.value;
+     if(g===currentCourse)return;
+     selector.value=currentCourse;
+     const msg=begin({g});
+     if(msg)toast(msg);
+   };
+   const papers=BinpanPapers.mount({auto:true,current:()=>currentCourse+'-'+number,begin});
    $('allPapers').onclick=()=>papers.open();
  }
  $('commission').onclick=commission;
@@ -13516,6 +13615,7 @@ return update(now);
      clearCommand();source=next;
    }
    brand=next;externalMessage='';lesson?.brandChanged();
+   if(!bench)try{history.replaceState({...history.state,rigBrand:brand},'');}catch{}
    if(pane==='io')showPins(tab);
    updateConnection();changed=true;
  }
@@ -13778,6 +13878,7 @@ return update(now);
  });
  window.addEventListener('pagehide',()=>{if(link.state!=='off')link.close();});
  window.addEventListener('pageshow',event=>{
+   selector.value=currentCourse;
    if(!basic&&event.persisted&&latchedStop()!==!!m.buttons.emergency){
      if(!m.buttons.emergency)m.button('emergency',true);
      location.reload();

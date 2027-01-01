@@ -14068,12 +14068,17 @@ return {dispose,hint,snapshot};
 (function(){
   'use strict';
   // Keep previously shared links useful without showing an entrance page.
-  const old=location.hash.match(/^#choose(?:-([FIE]))?$/);
-  if(old){
+  function resolveSharedLink(){
+    const old=location.hash.match(/^#choose(?:-([FIE]))?$/);
+    if(!old)return;
     const go=document.getElementById('grade')?({F:'F1-1',I:'I1-1'}[old[1]]||'E1-2'):
       old[1]==='F'?'basic':'industrial';
     history.replaceState(history.state,'','#'+go);
   }
+  // This script loads before the trainers. Resolve fragments before their
+  // hashchange handlers choose a machine, including in an already open tab.
+  resolveSharedLink();
+  addEventListener('hashchange',resolveSharedLink);
   const grade={F:'기능사',I:'산업기사',E:'기사'},two=n=>String(n).padStart(2,'0');
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // The original PDFs are served by the examination board, on an explicit click only.
@@ -14426,7 +14431,7 @@ return {dispose,hint,snapshot};
       '<li>연동한 뒤 전원과 '+(b.job.oil?'유압':'공기')+'를 켜고 버튼을 누릅니다.</li></ol>';
     const warning=!sample?'<p class="warn">제공한 프로젝트는 기사 공기압 2번 기본 동작용입니다. 이 과제는 래더를 직접 작성하세요.</p>':'';
     const link=local?'<button data-op="connect" class="accent" '+(b.absent.has('PLC')?'disabled':'')+'>가상 PLC 연결</button>':
-      '<a href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.4/Binpan-MPS-Windows.zip">Windows 실습판 내려받기 ↗</a>';
+      '<a href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.5/Binpan-MPS-Windows.zip">Windows 실습판 내려받기 ↗</a>';
     const description='<p class="rules">'+(local?'실습 탭을 열어 두세요. 브라우저가 허용하면 연동 중 화면을 켜 둡니다.':'웹과 HTML 파일에서는 내장 제어로 실습할 수 있습니다.')+
       ' 이 기능은 PC의 가상 CPU 전용입니다.</p>';
     openSheet(name+' 연동',description+warning+steps+
