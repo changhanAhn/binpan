@@ -315,13 +315,20 @@ footer [aria-expanded=true]{background:#e7f1ff;color:#0a58c2;border-color:#a3c5f
 #exercise svg{width:15px;height:15px}
 #exercise[aria-expanded=true] svg{transform:rotate(180deg)}
 #exam{font-size:14px;line-height:1.58}
-#exam>label{display:flex;justify-content:space-between;color:#234064;font-weight:700;margin-top:12px}
-#exam>label span,#exam #taskHint,#exam #modelNote,#exam #interpret,#trials p{
+#problemName{display:block;color:#173756;letter-spacing:-.025em;font-weight:730}
+#exam .taskMeta{display:flex;justify-content:space-between;margin-top:2px}
+#exam .taskMeta,#exam #taskHint,#exam #modelNote,#exam #interpret,#trials p{
   font-size:12px;line-height:1.5;font-weight:500;color:#546579
 }
 #exam #modelNote{border-top:1px solid #dae1eb;margin-top:14px;padding-top:12px}
 #exam #interpret{padding:10px;background:#fdf4df;color:#654818;border-radius:6px;margin-top:12px}
-#exam #taskNo{margin:6px 0;width:100%;font-weight:650;font-size:14px;padding:0 8px;height:40px;letter-spacing:-.035em;text-overflow:ellipsis}
+#taskNo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;border:0;min-width:0;margin:0 0 11px;padding:0}
+#taskNo button{height:36px;min-width:0;padding:0;border:1px solid #dbe4ee;border-radius:7px;background:#f6f9fc;color:#254665;font-size:14px;font-weight:640;font-variant-numeric:tabular-nums}
+#taskNo button:enabled:hover{color:#164888;border-color:#7c9eca;background:#ecf4ff}
+#taskNo button[aria-current=true]{color:#fff;background:#154f9a;border-color:#154f9a}
+#taskNo button:focus-visible{outline:2px solid #117568;outline-offset:1px}
+#taskNo button:disabled:not([aria-current]){opacity:.55}
+@media(pointer:coarse) and (min-height:600px){#taskNo button{height:42px}}
 #exam select,#trials input{background:white;border:1px solid #b5c6d9;color:#163150;border-radius:6px}
 #taskPanel{background:#162539;color:#eef7ff;border-radius:8px;padding:12px 14px;margin:14px 0;display:flex;gap:8px 13px;flex-wrap:wrap;align-items:center;font-size:13px}
 #taskPanel b{color:#a5d6ff;font-variant-numeric:tabular-nums}
@@ -910,7 +917,7 @@ body[data-lesson=wire] .hint{display:none}
       <p id="target"></p><p id="address"></p>
       <p id="linkHelp"></p><p id="reason" role="status"></p>
       <button id="connect" class="primary">연결</button>
-      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.5/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
+      <a id="getHelper" class="primary" href="https://github.com/changhanAhn/binpan/releases/download/v2027.1.6/Binpan-MPS-Windows.zip" download>Windows 연결판 받기</a>
     </section>
   </section>
   <aside id="drawer" hidden>
@@ -919,9 +926,10 @@ body[data-lesson=wire] .hint{display:none}
       <button class="solo" id="closeDrawer" title="닫기" aria-label="닫기"><i data-icon="close"></i></button>
     </div>
     <section id="exam" hidden>
-      <label for="taskNo">시험 2 <span id="taskPages"></span></label>
+      <fieldset id="taskNo" aria-label="공개문제 번호"></fieldset>
+      <strong id="problemName"></strong>
+      <div class="taskMeta">시험 2 <span id="taskPages"></span></div>
       <button type="button" class="bp-open" id="allPapers">공개문제 목록·문제지 PDF</button>
-      <select id="taskNo" aria-label="공개문제 번호"></select>
       <p id="taskHint"></p>
       <section id="taskPanel" aria-label="표시등과 수치" hidden></section>
       <div class="taskTabs">
@@ -8218,11 +8226,21 @@ window.RealLook={bytes,materials,apply,library,instance,studio,accumulate};
     const tests=$('trials'),selectors=buttons('[data-task]');
     const presses=buttons('.transport [data-press]');
     let tab='run',last='',face=null,visible='',cancel=[],current=null;
-    for(const c of tasks.cases)no.add(new Option(two(c.no)+'　'+c.title,String(c.no)));
-    no.onchange=()=>{
-      const n=Number(no.value);
-      if(!ctx.pick(n))no.value=String(ctx.run.no);
-    };
+    // One click on 공개 shows every number. Arrow keys only move focus.
+    const numbers=tasks.cases.map(c=>{
+      const button=node('button',c.no+'번');
+      button.type='button';button.dataset.question=String(c.no);button.title=c.title;
+      button.onclick=()=>{if(ctx.pick(c.no))pickTab('run');};
+      no.append(button);return button;
+    });
+    no.addEventListener('keydown',e=>{
+      const i=numbers.indexOf(e.target),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key];
+      if(i<0||e.altKey||e.ctrlKey||e.metaKey)return;
+      const j=e.key==='Home'?0:e.key==='End'?numbers.length-1:d?i+d:null;
+      if(j===null)return;
+      e.preventDefault();e.stopPropagation();
+      numbers[Math.max(0,Math.min(j,numbers.length-1))].focus();
+    });
     function release(){
       for(const stop of cancel)stop();
     }
@@ -8285,7 +8303,13 @@ window.RealLook={bytes,materials,apply,library,instance,studio,accumulate};
       const r=ctx.run,c=tasks.cases[r.no-1],local=ctx.source==='local';
       const key=c.no+'-'+ctx.source;
       if(key===last)return;
-      last=key;current=c;no.value=String(c.no);
+      last=key;current=c;
+      for(const button of numbers){
+        const active=Number(button.dataset.question)===c.no;
+        if(active)button.setAttribute('aria-current','true');
+        else button.removeAttribute('aria-current');
+      }
+      write($('problemName'),c.no+'번　'+c.title);
       write(trigger.querySelector('span'),'공개 '+two(c.no));
       trigger.title='시험 2 · '+c.title+'　/　문제 선택과 운전 조건';
       write($('taskPages'),'공개 자료 '+c.pages+'쪽');
@@ -13451,6 +13475,7 @@ return update(now);
    $('ioToggle').setAttribute('aria-expanded',pane==='io');
    $('drawerName').textContent=pane==='exam'?'공개문제':pane==='manual'?'수동 조작':'입출력 모니터';
    if(name==='io')showPins(tab);
+   if(name==='exam')$('drawer').scrollTop=0;
    if(name){extra(false);$('connection').hidden=true;}
    changed=true;
  }
@@ -13552,7 +13577,10 @@ return update(now);
    get run(){return run;},get machine(){return m;},
    get source(){return source;},get power(){return supplied;}
  });
- $('exercise').onclick=()=>showPane(pane==='exam'?'':'exam');
+ $('exercise').onclick=e=>{
+   showPane(pane==='exam'?'':'exam');
+   if(pane==='exam'&&e.detail===0)$('taskNo').querySelector('[aria-current]')?.focus({preventScroll:true});
+ };
  if(!bench){
    // Both entry points use the same checks. Only a paper explicitly changes
    // the question number. The toolbar restores the last number in this tab.
@@ -13870,7 +13898,10 @@ return update(now);
  });
  window.addEventListener('keydown',e=>{
    if(document.getElementById('binpanPaper')?.open)return;
-   if(e.key==='Escape'){showPane('');extra(false);$('connection').hidden=true;}
+   if(e.key==='Escape'){
+     if(pane==='exam'){e.preventDefault();$('exercise').focus({preventScroll:true});}
+     showPane('');extra(false);$('connection').hidden=true;
+   }
  });
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden&&link.state!=='off')link.close('background');
@@ -14055,16 +14086,20 @@ return update(now);
  function follow(){
    let seen,unit,testing,wasBusy;
    const stored=()=>m.pieces.filter(p=>['end','side','shelf'].includes(p.place));
-   function begin(){
-     if(pane)showPane('');
-     extra(false);
+   function resetLesson(){
      seen=new Set(stored());unit=m;testing=false;wasBusy=false;
+   }
+   function begin(){
+     if(pane&&pane!=='exam')showPane('');
+     extra(false);
+     resetLesson();
    }
    const press=id=>'.transport [data-press="'+id+'"]';
    const word=p=>p.material==='metal'?'금속':'비금속';
    const dest=p=>p.place==='shelf'?'창고 '+p.slot+'번':p.place==='side'?'측면 배출함':'끝 저장함';
    function read(){
-     if(unit!==m)begin();
+     // Choosing a new problem replaces the rig, not the open conditions.
+     if(unit!==m)resetLesson();
      const tip=(title,text,el,why)=>({id:title+':'+text,title,text,el,why});
      if(pane||!$('extraViews').hidden)return null;
      if(lesson&&!bench.poweredUp)return lesson.hint();

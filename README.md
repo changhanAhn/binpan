@@ -2,12 +2,12 @@
 
 전기·자동화설비·설비보전을 준비하는 수험생과 WorldSkills 실습생을 위한 가상 실습실입니다. 기구를 배치하고 직접 결선한 뒤 장비가 어떻게 움직이는지 확인하세요.
 
-**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.5)
+**[빈판에서 실습 시작하기](https://changhanahn.github.io/binpan/)** · [Windows 가상 PLC 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.6)
 
 ## 처음 시작할 때
 
 1. 첫 화면에서 **기능사**, **산업기사**, **기사** 중 준비하는 자격을 누르면 장비가 바로 열립니다. 자동화설비와 설비보전은 장비 상단의 자격 이름을 눌러 바꿀 수 있습니다. 왼쪽 위 나무판 로고로 돌아옵니다.
-2. 자동화설비는 **공개 번호 → 공개문제 목록·문제지 PDF**, 설비보전은 **공개문제**를 눌러 도면 쪽수와 작업 조건을 확인하세요. **문제지 PDF**로 큐넷 원문을 내려받을 수 있습니다.
+2. 자동화설비는 **공개 01**을 누르고 번호를 골라 운전 조건을 확인하세요. 기능사는 20문제, 산업기사는 15문제입니다. **공개문제 목록·문제지 PDF**를 열면 도면과 큐넷 원문을 볼 수 있습니다.
 3. 설비보전에서는 시범 회로를 먼저 운전해 볼 수 있습니다. 직접 결선하거나 고장을 찾으려면 **공개문제 → 문제 풀기**를 누르세요. 문제지만 읽고 닫으면 작업 중인 회로가 유지됩니다.
 4. **따라 하기**를 누르고 초록 테두리가 가리키는 곳을 조작하세요. **음성 켜기**를 누르면 설명을 들을 수 있습니다. 한국어 음성이 없으면 자막을 보며 따라가세요.
 5. PC에서 마우스로 3D 장비를 돌리고 휠로 확대합니다. W·S는 확대·축소, A·D는 왼쪽·오른쪽, Q·E는 아래·위 이동입니다.
@@ -18,16 +18,18 @@
 
 |실습|처음 해 볼 일|
 |---|---|
-|[전기기능사](https://changhanahn.github.io/binpan/Elec.html)|공개문제 1~18번 중 하나를 골라 단자 번호를 적고 배관·배선을 마친 뒤 동작을 확인합니다.|
+|[전기기능사](https://changhanahn.github.io/binpan/Elec.html)|번호 단계에서 단자 번호를 적고 배관·배선을 마친 뒤 동작을 확인합니다.|
 |자동화설비 [기능사](https://changhanahn.github.io/binpan/Station.html#basic) · [산업기사](https://changhanahn.github.io/binpan/Station.html#industrial)|공급부와 실린더를 확인하고 단속 운전으로 원판 한 개를 보냅니다. [배치·결선](https://changhanahn.github.io/binpan/Station.html#case2)에서는 기구부터 놓아 봅니다.|
 |설비보전 [기능사](https://changhanahn.github.io/binpan/Maintenance.html#F1-1) · [산업기사](https://changhanahn.github.io/binpan/Maintenance.html#I1-1) · [기사](https://changhanahn.github.io/binpan/Maintenance.html#E1-2)|공기압·유압 회로의 연결을 확인하고 실린더가 도면 순서대로 움직이는지 봅니다.|
 |[WorldSkills 국제경진대회](https://changhanahn.github.io/binpan/WorldSkill.html)|리옹 2024를 참고한 3MS 학습 장비에서 조립, 결선, 입출력 점검과 주문 선별을 연습합니다.|
 
-웹에서는 내장 제어로 연습합니다. 스마트팩토리 실습은 이번 버전에 포함되지 않습니다.
+웹에서는 내장 제어로 연습합니다. 전기기능장과 스마트팩토리 실습은 준비 중입니다.
+
+실습하다 막히면 [의견 남기기](https://github.com/changhanAhn/binpan/issues)에서 종목, 문제 번호와 어느 동작에서 막혔는지 알려 주세요.
 
 ## 내 래더로 운전할 때
 
-[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.5)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
+[Windows 연결판](https://github.com/changhanAhn/binpan/releases/tag/v2027.1.6)을 내려받고 압축을 모두 풉니다. `시작하기.txt`에서 종목을 찾고 아래 프로젝트 하나를 복사해 사용하세요. 제조사 프로그램과 시뮬레이터는 별도로 필요합니다.
 
 |가상 PLC 예제|미쓰비시 GX Works2|LS XG5000|입출력표|
 |---|---|---|---|
