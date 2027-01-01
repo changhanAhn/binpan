@@ -350,7 +350,9 @@ body[data-number-stage=pipe] .number-preview .sel .hit{fill:none!important}
 #binpanPaper figure svg{display:block;width:100%;max-height:167px;margin:auto}
 #binpanPaper .bp-muted{color:#456177;font-size:13px;margin:10px 0}
 #binpanPaper summary{padding:10px 0;cursor:pointer;color:#006960;font-weight:bold}
-#binpanPaper .bp-ladder{overflow:auto}
+#binpanPaper :is(.bp-ladder,.bp-fluid){overflow:auto;padding-top:12px}
+#binpanPaper .bp-fluid svg{display:block;max-width:700px;width:100%;height:auto;min-width:430px;margin:auto}
+#binpanPaper .testChart,#trials .testChart{display:block;width:100%;height:auto;max-width:560px;margin:10px auto}
 #binpanPaper .bp-ladder svg{display:block;min-width:690px;width:100%;height:auto}
 #binpanPaper .bp-actions{padding:12px 24px;border-top:1px solid #dce5e9;background:#f5f8f9;gap:8px;flex:none;flex-wrap:wrap}
 #binpanPaper .bp-actions button{min-height:44px}
@@ -426,12 +428,12 @@ body:has(#elecTutor[aria-expanded=true]) #cue{visibility:hidden}
   const configs={
     e:['#bench','cam','전기기능사',[['panel','제어판'],['low','기구'],['wall','전체'],['power','차단기']]],
     auto:['#host','view','자동화설비',[['overall','전체'],['plc','미쓰비시','gx'],['plc','LS','xg'],['feed','공급'],['outputs','조작반']]],
-    m:['#desk','eye','설비보전',[['whole','전체'],['rack','전기 회로'],['valve','밸브'],['rod','실린더']]],
+    m:['#desk','eye','설비보전',[['front','정면'],['rack','전기 회로'],['valve','밸브'],['rod','실린더']]],
     w:['#host','shot','WorldSkills',[['overall','전체'],['bench','작업대'],['identify','검사부'],['cabinet','결선판'],['panel','HMI']]]
   };
   const [host,attr,title,views]=configs[key];
   if((key==='e'&&location.hash!=='#1')||(key==='auto'&&location.hash!=='#industrial')||
-     (key==='m'&&location.hash!=='#E1-2')||(key==='w'&&location.hash))return;
+     (key==='m'&&!['#E1-1','#E1-2'].includes(location.hash))||(key==='w'&&location.hash))return;
   const $=s=>document.querySelector(s);
   const style=document.createElement('style');
   style.textContent=`

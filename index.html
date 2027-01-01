@@ -122,7 +122,9 @@ a.it{background:#12406b;color:#fff;transition:transform .2s,background .2s}a.it 
 #binpanPaper figure svg{display:block;width:100%;max-height:167px;margin:auto}
 #binpanPaper .bp-muted{color:#456177;font-size:13px;margin:10px 0}
 #binpanPaper summary{padding:10px 0;cursor:pointer;color:#006960;font-weight:bold}
-#binpanPaper .bp-ladder{overflow:auto}
+#binpanPaper :is(.bp-ladder,.bp-fluid){overflow:auto;padding-top:12px}
+#binpanPaper .bp-fluid svg{display:block;max-width:700px;width:100%;height:auto;min-width:430px;margin:auto}
+#binpanPaper .testChart,#trials .testChart{display:block;width:100%;height:auto;max-width:560px;margin:10px auto}
 #binpanPaper .bp-ladder svg{display:block;min-width:690px;width:100%;height:auto}
 #binpanPaper .bp-actions{padding:12px 24px;border-top:1px solid #dce5e9;background:#f5f8f9;gap:8px;flex:none;flex-wrap:wrap}
 #binpanPaper .bp-actions button{min-height:44px}
@@ -276,8 +278,8 @@ html.bt-open,html.bt-open body{overflow:hidden;overscroll-behavior:none}
       ['ls','LS ELECTRIC XGT','LS를 선택하면 같은 자리에 XGT가 장착됩니다. XG5000으로 연습할 수 있습니다.'],
       ['outputs','조작반','기동과 정지 버튼을 누르며 표시등과 장비가 함께 바뀌는지 확인합니다.']
     ]},
-    {key:'m',name:'설비보전',note:'기능사 · 산업기사 · 기사',url:'Maintenance.html',demo:'#E1-2',slides:[
-      ['whole','공기압 실습대','기사 공기압 2번의 시범 회로입니다. 위쪽 전기 회로와 아래쪽 공압 회로를 함께 살펴보세요.'],
+    {key:'m',name:'설비보전',note:'기능사 · 산업기사 · 기사',url:'Maintenance.html',demo:'#E1-1',slides:[
+      ['whole','공기압 실습대','기사 공기압 1번의 시범 회로입니다. 위쪽 전기 회로와 아래쪽 공압 회로를 함께 살펴보세요.'],
       ['valve','방향제어밸브','전기 신호에 따라 공기가 흐르는 길을 바꿉니다.'],
       ['rod','실린더와 센서','피스톤이 움직일 때 센서가 켜지는 순서를 확인하고 고장을 찾습니다.']
     ]},
@@ -297,7 +299,7 @@ html.bt-open,html.bt-open body{overflow:hidden;overscroll-behavior:none}
     return list.map(([name,levels,href,basic,intermediate])=>{
       const c=catalog.find(item=>item.url===href);
       if(!c)return '<div class="bp-later"><span>'+name+'</span><small>준비 중</small></div>';
-      const links=c.key==='e'?[href]:intermediate?[basic,intermediate,href+'#E1-2']:basic?[basic,href+'#industrial']:[];
+      const links=c.key==='e'?[href]:intermediate?[basic,intermediate,href+'#E1-1']:basic?[basic,href+'#industrial']:[];
       const title=links.length?'<p class="bp-cert">'+levels.map((text,i)=>
           !links[i]?'<span class="bp-planned" title="준비 중">'+text+'</span>':'<a href="'+links[i]+'" aria-label="'+name+' '+text+'">'+text+'</a>').join('<span>·</span>')+'</p>':'<p>'+c.note+'</p>';
       return '<section class="bp-card" aria-label="'+c.name+'">'+
@@ -443,7 +445,7 @@ const choices = equipmentOnly ? HOME.filter(([, , link]) => link === 'Station.ht
 function tile([name, levels, href, basic, intermediate], i) {
   const photo = '<img src="hero.jpg?v=41665254" alt="">';
   const label = '<b>' + name + '</b>';
-  const links = intermediate ? [basic, intermediate, href+'#E1-2'] :
+  const links = intermediate ? [basic, intermediate, href+'#E1-1'] :
     basic ? [basic, href+'#industrial'] : href && levels.length>1 ? [href] : null;
   if (links) {
     const options=levels.map((title,k)=>!links[k]?`<span class="later" title="준비 중">${title}</span>`:`<a href="${links[k]}" aria-label="${name} ${title}">${title}</a>`).join(' · ');
